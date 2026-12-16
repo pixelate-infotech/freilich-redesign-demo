@@ -52,11 +52,72 @@ h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0;text-wrap:balance}
 .concept-badge{position:fixed;right:14px;bottom:14px;z-index:99;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:8px 14px;border-radius:999px;opacity:.92}
 footer{background:var(--ink);color:#B9CFD5;padding:48px;display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;font-size:14px}
 footer a{color:#9FD3DC;text-decoration:none}
+
+/* ---------- Mobile & tablet ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#procedures,#tech,#journey,#refer,#contact,#about{scroll-margin-top:88px}
+.plain-link{color:inherit;text-decoration:none}
+.plain-link:hover{color:inherit;text-decoration:underline}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.nav-toggle .bars{position:relative;display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+.nav-toggle .bars::before,.nav-toggle .bars::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s}
+.nav-toggle .bars::before{top:-6px}
+.nav-toggle .bars::after{top:6px}
+.nav.open .nav-toggle .bars{background:transparent}
+.nav.open .nav-toggle .bars::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .nav-toggle .bars::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* Collapse the nav into a menu once the links no longer fit on one row */
+@media (max-width:1080px){
+  .nav{padding:12px 48px;row-gap:0}
+  .nav-toggle{display:inline-flex}
+  .navlinks{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;margin-top:12px;padding:4px 0 16px;border-top:1px solid var(--line);font-size:16px;max-height:calc(100vh - 96px);max-height:calc(100svh - 96px);overflow-y:auto}
+  .nav.open .navlinks{display:flex}
+  .navlinks a{padding:13px 2px;border-bottom:1px solid var(--line)}
+  .navlinks a.cta{margin-top:14px;padding:14px 22px;text-align:center;border-bottom:0}
+}
+
+/* Phones: tighter spacing and type (inline styles need !important to override) */
+@media (max-width:640px){
+  .utility{font-size:12px;gap:4px 16px;padding:8px 16px}
+  .nav{padding:12px 20px}
+  #procedures,#tech,#journey,#refer,#contact,#about{scroll-margin-top:76px}
+  main h2{font-size:clamp(26px,7.4vw,30px)!important;line-height:1.15}
+  .wrap[style*="padding-top:88px"]{padding-top:56px!important}
+  .wrap[style*="padding-bottom:88px"]{padding-bottom:56px!important}
+  .wrap[style*="padding-top:80px"]{padding-top:52px!important}
+  .wrap[style*="padding-bottom:80px"]{padding-bottom:52px!important}
+  .wrap[style*="padding-top:72px"]{padding-top:44px!important}
+  .wrap[style*="padding-bottom:72px"]{padding-bottom:48px!important}
+  .wrap[style*="padding-top:64px"]{padding-top:40px!important}
+  .wrap[style*="gap:56px"],.wrap[style*="gap:48px"]{gap:32px!important}
+  #view-home > div[style*="padding:26px 48px"]{padding:22px 20px!important;gap:10px 24px!important}
+  .sed-panel{padding:22px;gap:18px}
+  #refer .wrap > div:last-child{flex:1 1 100%!important}
+  #view-team svg.drift,#view-team svg.drift2{display:none}
+  #view-blog [style*="padding:40px"]{padding:24px!important}
+  #view-blog .slot[style*="min-height:300px"]{min-height:200px!important}
+  #view-blog span[style*="font-size:30px"]{font-size:24px!important}
+  #view-blog span[style*="font-size:26px"]{font-size:22px!important}
+  #sub-form{width:100%}
+  #sub-form input{flex:1 1 200px;min-width:0!important}
+  footer{padding:40px 20px}
+  footer a{display:inline-block;padding:6px 0}
+  .concept-badge{right:10px;bottom:10px;font-size:11px;padding:6px 11px}
+}
+
+/* Touch screens have no hover, so keep photos flat and cards still */
+@media (hover:none),(max-width:640px){
+  .tilt,.tiltR,.t3d:hover .tilt,.t3d:hover .tiltR{transform:none}
+}
+@media (hover:none){
+  .lift:hover{transform:none;box-shadow:none}
+}
 </style>
 
 <!-- Utility bar -->
 <div class="utility">
-  <span>416-789-5335</span>
+  <a href="tel:+14167895335" class="plain-link">416-789-5335</a>
   <span>55 St. Clair Ave W, Suite 125, Toronto</span>
   <span>Mon–Fri 7:30am–3:30pm</span>
   <a href="#refer" style="color:#9FD3DC;font-weight:600;text-decoration:none">Referring Doctors →</a>
@@ -68,7 +129,8 @@ footer a{color:#9FD3DC;text-decoration:none}
     <span style="font-family:var(--disp);font-size:22px;font-weight:600;color:var(--teal)">Freilich</span>
     <span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)">Oral &amp; Maxillofacial Surgery</span>
   </a>
-  <div class="navlinks">
+  <button class="nav-toggle" type="button" aria-controls="navlinks" aria-expanded="false" aria-label="Open menu"><span class="bars" aria-hidden="true"></span></button>
+  <div class="navlinks" id="navlinks">
     <a href="#about">About</a>
     <a href="#team">Team</a>
     <a href="#procedures">Procedures</a>
@@ -308,7 +370,7 @@ footer a{color:#9FD3DC;text-decoration:none}
     <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px">
       <h2 style="font-size:36px">Visit us at Yonge &amp; St. Clair</h2>
       <p style="margin:0;font-size:16px;line-height:1.65;color:var(--slate)">55 St. Clair Avenue West, Suite 125<br>Toronto, ON M4V 2Y7</p>
-      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--slate)">416-789-5335 · info@oralsurgerytoronto.com<br>Monday–Friday, 7:30am–3:30pm</p>
+      <p style="margin:0;font-size:16px;line-height:1.65;color:var(--slate)"><a href="tel:+14167895335" class="plain-link">416-789-5335</a> · <a href="mailto:info@oralsurgerytoronto.com" class="plain-link">info@oralsurgerytoronto.com</a><br>Monday–Friday, 7:30am–3:30pm</p>
       <p style="margin:0;font-size:15px;line-height:1.6;color:var(--slate)">Steps from St. Clair station · Underground parking in the building</p>
       <a href="#contact" class="btn" style="align-self:flex-start">Request an Appointment</a>
     </div>
@@ -489,6 +551,31 @@ footer a{color:#9FD3DC;text-decoration:none}
   }
   window.addEventListener('hashchange', route);
   route();
+
+  // Mobile menu
+  var nav = document.querySelector('.nav');
+  var navToggle = document.querySelector('.nav-toggle');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  navToggle.addEventListener('click', function () {
+    setMenu(!nav.classList.contains('open'));
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      setMenu(false);
+      // Tapping the link for the section you're already on: scroll back to it
+      if (a.getAttribute('href') === location.hash) { route(); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !nav.contains(e.target)) { setMenu(false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); navToggle.focus(); }
+  });
 
   // Sedation widget
   var sedButtons = document.querySelectorAll('.sed-btn');
